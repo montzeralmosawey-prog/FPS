@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b5bf0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>مقدّر الفريمات</title>
+<style>
+:root{--bg:#f4f5f9;--card:#fff;--tx:#14161f;--mut:#6a7085;--ac:#5b5bf0;--line:#e3e5ee;--good:#16a34a;--warn:#d97706;--bad:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--card:#1a1d29;--tx:#eceef6;--mut:#9097ad;--ac:#8b8bff;--line:#2a2e3f;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1117;--card:#1a1d29;--tx:#eceef6;--mut:#9097ad;--ac:#8b8bff;--line:#2a2e3f;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--mut);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600;text-align:left;word-break:break-word}
+button,input,select{font:inherit;color:inherit}
+.btn{width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-weight:600;font-size:15px}
+.btn:disabled{opacity:.6}
+.bar{height:10px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .6s}
+input[type=text],select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+#gl{max-height:190px;overflow-y:auto;margin-top:8px;border:1px solid var(--line);border-radius:12px}
+#gl button{display:block;width:100%;text-align:right;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:transparent}
+#gl button.on{background:var(--ac);color:#fff}
+.seg{display:flex;gap:6px;margin-top:10px}
+.seg button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.box small{color:var(--mut);display:block;font-size:13px}
+.box .n{font-size:38px;font-weight:700;line-height:1.2}
+.box .l{font-size:13px}
+.box .r{font-size:12px;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>مقدّر الفريمات</h1>
+<p class="sub">يفحص جهازك ويقدّر سرعة اللعبة في الواجهة وفي القتال</p>
+
+<section class="card">
+<h2>جهازك</h2>
+<div id="info"></div>
+<div class="row"><span>قوة الرسوميات</span><b id="sg">—</b></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="row"><span>قوة المعالج</span><b id="sc">—</b></div>
+<div class="row"><span>الثبات الحراري</span><b id="st">—</b></div>
+<div class="row"><span>دقة التقدير</span><b id="cf">—</b></div>
+<div class="row"><span>معدل التحديث (يدوي)</span><select id="hzs" style="width:auto"><option value="0">تلقائي</option><option value="60">60 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option></select></div>
+<div class="row"><span>الرام الفعلية (يدوي)</span><select id="rams" style="width:auto"><option value="0">تلقائي</option><option value="2">2 GB</option><option value="3">3 GB</option><option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="12">12 GB أو أكثر</option></select></div>
+<button class="btn" id="run">افحص جهازي</button>
+<p class="note" style="margin:8px 0 0">للحصول على أدق نتيجة: أغلق التطبيقات الأخرى وفعّل وضع الأداء إن وُجد.</p>
+</section>
+
+<section class="card">
+<h2>اللعبة (<span id="cnt"></span> لعبة)</h2>
+<input type="text" id="gs" placeholder="ابحث عن لعبة…">
+<div id="gl"></div>
+<div id="custom" class="hide" style="margin-top:10px">
+<input type="text" id="cname" placeholder="اسم اللعبة (اختياري)">
+<select id="cw" style="margin-top:8px">
+<option value="0">خفيفة (2D وبسيطة)</option>
+<option value="1" selected>متوسطة</option>
+<option value="2">ثقيلة (3D وعالم مفتوح)</option>
+<option value="3">ثقيلة جداً</option>
+</select>
+</div>
+<div class="seg" id="q">
+<button data-q="low">رسوميات منخفضة</button>
+<button data-q="mid" class="on">متوسطة</button>
+<button data-q="high">عالية</button>
+</div>
+</section>
+
+<section class="card">
+<h2 id="rt">النتيجة</h2>
+<div class="res">
+<div class="box"><small>في الواجهة</small><div class="n" id="fm">—</div><div class="r" id="rm"></div><div class="l" id="lm"></div></div>
+<div class="box"><small>في القتال</small><div class="n" id="fc">—</div><div class="r" id="rc"></div><div class="l" id="lc"></div></div>
+</div>
+<p class="note" id="cap" style="margin:10px 0 0"></p>
+<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)"><div style="font-size:14px">هل الرقم يطابق إحساسك في اللعبة؟ عاين هذه اللعبة ثم صحّح:</div><div class="seg"><button id="c1">اللعبة أبطأ مما يظهر</button><button id="c0">إعادة ضبط</button><button id="c2">اللعبة أسلس مما يظهر</button></div><p class="note" id="calt" style="margin:6px 0 0"></p></div>
+<button class="btn" id="live">قياس مباشر لهذه اللعبة (نحو 6 ثوانٍ)</button>
+<p class="note" style="margin:8px 0 0">يشغّل مشهداً رسومياً يحاكي حمل الرسوميات والمعالج في هذه اللعبة ويقيس الفريمات الحقيقية على جهازك. اترك الشاشة مفتوحة أثناء القياس.</p>
+</section>
+
+<p class="note">هذه تقديرات تعتمد على اختبار رسوميات ومعالج داخل المتصفح، وعلى قاعدة بيانات للمعالجات الرسومية الشائعة، وعلى متطلبات تقريبية لكل لعبة. تتأثر النتيجة الفعلية بالحرارة والبطارية وتحديثات اللعبة، وقد تختلف عنها بنحو 15%.</p>
+</main>
+
+<script>
+var RAW="ببجي موبايل|30|58|40|90;ببجي فلاش|20|40|30|60;فري فاير|20|38|30|90;فري فاير ماكس|28|52|34|90;كول أوف ديوتي موبايل|28|55|38|120;وورزون موبايل|35|78|55|60;فورتنايت|35|75|50|60;بلود سترايك|18|34|28|120;ديلتا فورس|35|70|50|60;ستاند أوف 2|15|30|25|60;كريتيكال أوبس|14|28|24|60;فارلايت 84|28|50|36|60;أرينا بريكاوت|38|72|50|60;ببجي نيو ستيت|34|62|44|60;رينبو سيكس موبايل|34|64|46|60;موبايل ليجندز|18|36|34|120;وايلد ريفت|22|42|36|60;هونر أوف كينجز|22|42|36|120;بوكيمون يونايت|20|38|32|60;براول ستارز|10|22|22|60;كلاش رويال|8|12|14|60;كلاش أوف كلانس|10|16|16|60;جينشن إمباكت|40|78|55|60;هونكاي ستار ريل|30|50|36|60;زنلس زون زيرو|36|66|48|60;ووذرينج ويفز|38|74|52|60;هونكاي إمباكت 3|28|50|36|60;ديابلو إيمورتال|30|56|42|60;إنفينيتي نيكي|40|72|50|60;تاور أوف فانتازي|38|68|48|60;لاين إيدج 2إم|28|50|40|60;بلاك ديزرت موبايل|32|58|44|60;ريد شادو ليجندز|14|24|20|60;بوكيمون جو|10|18|22|60;أسفلت 9|30|55|30|60;ريل ريسينج 3|22|38|26|60;كار إكس ستريت|32|56|36|60;نيد فور سبيد نو ليمتس|22|40|28|60;هيل كلايمب ريسينج 2|6|10|10|60;ماينكرافت|25|45|40|60;روبلوكس|20|35|32|60;أمونج أس|6|10|10|60;صب واي سيرفرز|8|14|14|60;كاندي كراش|6|8|10|60;تمبل رن|8|12|12|60;ستامبل جايز|14|28|24|60;إي فوتبول|28|52|42|60;إف سي موبايل|26|48|40|60;إن بي إيه 2كي موبايل|28|50|38|60;دريم ليج سوكر|20|34|28|60;جي تي إيه سان أندرياس|18|30|26|60;تيرايريا|8|14|14|60;لوردز موبايل|12|20|20|60;رايز أوف كينجدومز|14|22|22|60;سكاي أطفال النور|22|38|30|60;ديد سيلز|8|12|12|60;نباتات ضد زومبي 2|8|12|12|60;لودو كينج|4|6|8|60;وور روبوتس|22|40|32|60;وورلد أوف تانكس بليتز|24|42|32|60;شادو فايت 4|18|30|24|60;مورتال كومبات|26|46|34|60;دراجون بول ليجندز|22|40|30|60;مارفل سناب|10|14|14|60";
+var GAMES=RAW.split(";").map(function(s){var a=s.split("|");return{n:a[0],m:+a[1],c:+a[2],p:+a[3],cap:+a[4]}});
+var CUSTOM=[[10,20,18],[25,45,34],[40,65,46],[55,85,58]];
+var QM={low:.55,mid:.8,high:1};
+var SG=null,SC=null,TH=1,PRI=null,GLOK=false,REFRESH=60,AUTOHZ=60,MEM=navigator.deviceMemory||null,quality="mid",cur=0;
+var $=function(i){return document.getElementById(i)};
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function look(T,n){var v=T[0][1];for(var i=0;i<T.length;i++)if(T[i][0]<=n)v=T[i][1];return v}
+function prior(r){var m;r=r||"";
+ if(m=r.match(/Adreno.*?(\d{3})/i))return look([[600,10],[610,18],[618,26],[619,30],[620,32],[630,40],[640,48],[650,55],[660,62],[690,66],[730,70],[740,78],[750,84]],+m[1]);
+ if(m=r.match(/Immortalis-G(\d+)/i))return look([[715,72],[720,78],[925,86]],+m[1]);
+ if(/(GE|IMG)\s?83\d\d/i.test(r))return 6;
+ if(m=r.match(/Mali-G(\d+)/i))return look([[51,14],[52,20],[57,28],[68,35],[76,35],[77,45],[78,55],[710,62],[715,68],[720,74],[725,80]],+m[1]);
+ return null}
+function gpuName(){try{var c=document.createElement("canvas"),gl=c.getContext("webgl"),e=gl.getExtension("WEBGL_debug_renderer_info");GLOK=true;return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(x){return ""}}
+var GPU=gpuName();PRI=prior(GPU);
+function showInfo(){
+ var rows=[["المعالج الرسومي",GPU||"غير معروف"],["أنوية المعالج",navigator.hardwareConcurrency||"؟"],["الذاكرة",MEM?("≥ "+MEM+" GB"):"غير متاحة"],["الشاشة",screen.width+"×"+screen.height+" @"+(window.devicePixelRatio||1)+"x"],["معدل التحديث",REFRESH+" Hz"]];
+ $("info").innerHTML=rows.map(function(r){return '<div class="row"><span>'+r[0]+'</span><b dir="ltr">'+r[1]+'</b></div>'}).join("")}
+function tick(){return new Promise(function(r){setTimeout(r,0)})}
+function measureRefresh(){return new Promise(function(res){var t=[],last=0;function f(ts){if(last)t.push(ts-last);last=ts;if(t.length<40)requestAnimationFrame(f);else{t.sort(function(a,b){return a-b});var hz=1000/t[20];res(hz>105?120:hz>75?90:hz>50?60:30)}}requestAnimationFrame(f)})}
+async function gpuBench(){
+ var c=document.createElement("canvas");c.width=640;c.height=360;var gl=c.getContext("webgl");if(!gl)return null;
+ function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+ var p=gl.createProgram();
+ gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,"precision mediump float;uniform int u_n;void main(){vec2 p=gl_FragCoord.xy/vec2(640.,360.);float a=0.;for(int i=0;i<512;i++){if(i>=u_n)break;a+=sin(p.x*float(i)+a)*cos(p.y*float(i)-a);}gl_FragColor=vec4(fract(a),0.,0.,1.);}"));
+ gl.linkProgram(p);gl.useProgram(p);
+ var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ var loc=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ var un=gl.getUniformLocation(p,"u_n"),px=new Uint8Array(4);gl.viewport(0,0,640,360);
+ async function ms(n){gl.uniform1i(un,n);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  var t0=performance.now(),f=0;while(performance.now()-t0<300||f<2){gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);f++;if(performance.now()-t0>1400)break}
+  var r=(performance.now()-t0)/f;await tick();return r}
+ var lo=32,hi=384,m1=await ms(lo),m2=await ms(hi),m3=await ms(hi),slope=(Math.min(m2,m3)-m1)/(hi-lo),cap;
+ if(m1>16.7)cap=lo*16.7/m1;else if(slope<=0.00002)cap=2500;else cap=lo+(16.7-m1)/slope;
+ return clamp(cap,10,2500)}
+function toScore(cap){return clamp(Math.round(100*Math.log2(cap/8)/Math.log2(312.5)),3,100)}
+function cpuBench(){var best=0;for(var k=0;k<2;k++){var t0=performance.now(),n=0,x=1,a=0;while(performance.now()-t0<250){for(var i=0;i<20000;i++){x=(Math.imul(x,1664525)+1013904223)|0;a+=Math.sqrt(x&65535)}n+=20000}window._a=a;best=Math.max(best,n/(performance.now()-t0))}
+ var s=clamp(100*Math.log2(best/20000)/Math.log2(20),3,100);return Math.round(clamp(s*.85+Math.min(navigator.hardwareConcurrency||4,8)*2,3,100))}
+function lv(s){return s>=75?"قوي جداً":s>=55?"جيد":s>=35?"متوسط":"ضعيف"}
+async function run(){
+ var b=$("run");b.disabled=true;b.textContent="جارٍ الفحص… لا تغلق الصفحة";$("fill").style.width="8%";
+ AUTOHZ=await measureRefresh();REFRESH=+$("hzs").value||AUTOHZ;var capA=null,capB=null,m=null;
+ try{capA=await gpuBench()}catch(e){}
+ $("fill").style.width="35%";await tick();
+ SC=cpuBench();$("fill").style.width="60%";
+ try{capB=await gpuBench()}catch(e){}
+ if(capA){m=toScore(capA);TH=capB?clamp(capB/capA,.7,1):1}
+ if(m!==null&&PRI!==null)SG=Math.round(.5*m+.5*PRI);
+ else if(m!==null)SG=m;
+ else if(PRI!==null)SG=PRI;
+ else SG=Math.min(70,Math.round((navigator.hardwareConcurrency||4)*7));
+ $("fill").style.width=SG+"%";
+ $("sg").textContent=SG+" / 100 — "+lv(SG)+(PRI!==null?" (مدمج مع قاعدة البيانات)":"");
+ $("sc").textContent=SC+" / 100 — "+lv(SC);
+ $("st").textContent=TH>=.93?"ممتاز":TH>=.82?"جيد":"يسخن بسرعة";
+ var cf=(m!==null?1:0)+(PRI!==null?1:0)+(MEM?1:0);
+ $("cf").textContent=cf>=3?"عالية":cf==2?"متوسطة":"منخفضة";
+ b.disabled=false;b.textContent="أعد الفحص";showInfo();update()}
+function est(S,d,cap){if(d<=0)return cap;return cap*Math.min(1,Math.pow(S/d,.9))}
+function r5(f,cap){if(f>=cap-2)return cap;return Math.max(5,Math.round(f/5)*5)}
+function lab(f,cap){return f>=Math.min(55,cap-5)?["سلس جداً","var(--good)"]:f>=30?["قابل للعب","var(--warn)"]:["متقطّع","var(--bad)"]}
+var MEAS=null,CAL=1,RESF=clamp(Math.pow(screen.width*screen.height*Math.pow(window.devicePixelRatio||1,2)/2e6,.6),.6,1.6);try{CAL=clamp(+localStorage.getItem("cal")||1,.5,2)}catch(e){}
+function Nof(d){return 8*Math.pow(312.5,clamp(d,1,100)/100)}
+function cpuIters(p){return 16.7*20000*Math.pow(20,p/100)}
+function sig(){return cur+"|"+quality+"|"+$("cw").value+"|"+REFRESH+"|"+CAL}
+function curGame(){if(cur==="x"){var w=CUSTOM[+$("cw").value];return{m:w[0],c:w[1],p:w[2],cap:60,n:$("cname").value.trim()||"لعبتك"}}return GAMES[cur]}
+function liveTest(N,it,dur){return new Promise(function(res){
+ var cv=document.createElement("canvas");cv.width=640;cv.height=360;var gl=cv.getContext("webgl");if(!gl){res(null);return}
+ function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+ var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,"precision mediump float;uniform int u_n;void main(){vec2 p=gl_FragCoord.xy/vec2(640.,360.);float a=0.;for(int i=0;i<512;i++){if(i>=u_n)break;a+=sin(p.x*float(i)+a)*cos(p.y*float(i)-a);}gl_FragColor=vec4(fract(a),0.,0.,1.);}"));
+ gl.linkProgram(p);gl.useProgram(p);
+ var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ var loc=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ var passes=Math.max(1,Math.ceil(N/384));gl.uniform1i(gl.getUniformLocation(p,"u_n"),Math.round(N/passes));gl.viewport(0,0,640,360);
+ var px=new Uint8Array(4),ts=[],t0=0,last=0,a=0,x=1,n=0;
+ function f(now){if(!t0)t0=now;n++;
+  for(var k=0;k<passes;k++)gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  var xx=1,aa=0;for(var i=0;i<it;i++){xx=(Math.imul(xx,1664525)+1013904223)|0;aa+=Math.sqrt(xx&65535)}window._a=aa;
+  if(last&&now-t0>400)ts.push(now-last);last=now;
+  if(now-t0<dur)requestAnimationFrame(f);
+  else{if(!ts.length){var v=Math.max(1,n/(dur/1000));res({avg:v,low:v});return}
+   ts.sort(function(u,w){return u-w});var mean=ts.reduce(function(s,v){return s+v},0)/ts.length;
+   res({avg:1000/mean,low:1000/ts[Math.floor(ts.length*.95)]})}}
+ requestAnimationFrame(f)})}
+async function live(){
+ if(SG===null)return;var b=$("live"),g=curGame(),k=QM[quality],sg=sig();
+ b.disabled=true;b.textContent="جارٍ القياس… (1/2) الواجهة";
+ var m=await liveTest(Nof(g.m*k*RESF/CAL),cpuIters(g.p*.5/CAL),2200);
+ b.textContent="جارٍ القياس… (2/2) القتال";
+ var c=await liveTest(Nof(g.c*k*RESF/CAL),cpuIters(g.p/CAL),2800);
+ b.disabled=false;b.textContent="أعد القياس المباشر";
+ if(!m||!c){$("cap").textContent="تعذّر القياس المباشر في هذا المتصفح";return}
+ MEAS={m:m,c:c,sig:sg};update()}
+function fin(r,est,cap){var v=r.avg>=.93*AUTOHZ?Math.max(r.avg,Math.min(cap,est)):r.avg;return r5(Math.min(cap,v),cap)}
+function pick(i){cur=i;update()}
+function render(){
+ var f=$("gs").value.trim(),h='<button data-i="x" class="'+(cur==="x"?"on":"")+'">لعبة أخرى…</button>',c=0;
+ GAMES.forEach(function(g,i){if(!f||g.n.indexOf(f)>-1){c++;h+='<button data-i="'+i+'" class="'+(cur===i?"on":"")+'">'+g.n+'</button>'}});
+ $("gl").innerHTML=h;$("cnt").textContent=GAMES.length;
+ Array.prototype.forEach.call($("gl").children,function(b){b.onclick=function(){var v=b.dataset.i;pick(v==="x"?"x":+v);render()}})}
+function show(id,rid,lid,v,cap,k){var a=lab(v,cap);$(id).textContent="≈ "+v;$(id).style.color=a[1];$(lid).textContent=a[0];
+ $(rid).textContent="("+r5(v*.85,cap)+"–"+r5(Math.min(cap,v*1.12),cap)+")"}
+function update(){
+ $("custom").classList.toggle("hide",cur!=="x");
+ if(SG===null)return;
+ var g,name;
+ if(cur==="x"){var w=CUSTOM[+$("cw").value];g={m:w[0],c:w[1],p:w[2],cap:60};name=$("cname").value.trim()||"لعبتك"}
+ else{g=GAMES[cur];name=g.n}
+ var ram=+$("rams").value||MEM,cap=Math.min(g.cap,REFRESH),k=QM[quality],mf=ram&&ram<=2?.7:ram&&ram<=3?.85:1;
+ var menu=Math.min(est(SG*CAL,g.m*k*RESF,cap),est(SC*CAL,g.p*.5,cap))*mf;
+ var com=Math.min(est(SG*CAL,g.c*k*RESF,cap),est(SC*CAL,g.p,cap))*mf*TH;
+ var live=MEAS&&MEAS.sig===sig(),fm=live?fin(MEAS.m,menu,cap):r5(menu,cap),fc=live?fin(MEAS.c,com,cap):r5(com,cap);
+ $("rt").textContent="النتيجة: "+name;
+ show("fm","rm","lm",fm,cap);show("fc","rc","lc",fc,cap);
+ if(live){[["rm",MEAS.m],["rc",MEAS.c]].forEach(function(z){$(z[0]).textContent="قياس مباشر"+(z[1].avg>=.93*AUTOHZ?"":" · أدنى "+Math.round(z[1].low))})}
+ $("cap").textContent="الحد الأقصى المحتمل لهذه اللعبة على شاشتك: "+cap+" فريم"}
+$("gs").oninput=render;$("cw").onchange=update;$("cname").oninput=update;
+Array.prototype.forEach.call(document.querySelectorAll("#q button"),function(btn){btn.onclick=function(){quality=btn.dataset.q;Array.prototype.forEach.call(document.querySelectorAll("#q button"),function(x){x.classList.toggle("on",x===btn)});update()}});
+$("hzs").onchange=function(){REFRESH=+$("hzs").value||AUTOHZ;showInfo();update()};function setCal(v){CAL=clamp(v,.5,2);try{localStorage.setItem("cal",CAL)}catch(e){}$("calt").textContent="المعايرة الحالية: ×"+CAL.toFixed(2)+(Math.abs(CAL-1)<.01?"":" (تُحفظ على هذا الجهاز)");update()}
+$("c1").onclick=function(){setCal(CAL*.85)};$("c2").onclick=function(){setCal(CAL*1.18)};$("c0").onclick=function(){setCal(1)};
+$("rams").onchange=update;$("live").onclick=live;setCal(CAL);$("run").onclick=run;showInfo();render();setTimeout(run,400);
+</script>
+
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
